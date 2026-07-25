@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلاتي Rehlaty - المستندات القانونية</title>
+<style>
+  :root {
+    --bg: #F7F7F5;
+    --surface: #FFFFFF;
+    --border: #E4E2DA;
+    --text-primary: #1C1C1A;
+    --text-secondary: #5F5E5A;
+    --accent: #378ADD;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    line-height: 1.8;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  header {
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  header .badge {
+    display: inline-flex;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--accent);
+    color: #fff;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 26px;
+    margin: 0 0 6px;
+  }
+  .subtitle {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin: 0;
+  }
+  .lang-toggle {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .lang-toggle button {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--text-secondary);
+  }
+  .lang-toggle button.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: border-color 0.15s ease;
+  }
+  .card:hover {
+    border-color: var(--accent);
+  }
+  .card .title {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+  .card .desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+  .card .arrow {
+    float: left;
+    color: var(--accent);
+    font-size: 18px;
+  }
+  [dir="rtl"] .card .arrow { float: left; }
+  [dir="ltr"] .card .arrow { float: right; }
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+  .hide { display: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="lang-toggle">
+      <button id="btn-ar" class="active" onclick="setLang('ar')">العربية</button>
+      <button id="btn-en" onclick="setLang('en')">English</button>
+    </div>
+
+    <header>
+      <div class="badge">✈️</div>
+      <h1 id="title-ar">رحلاتي Rehlaty</h1>
+      <h1 id="title-en" class="hide">Rehlaty</h1>
+      <p class="subtitle" id="subtitle-ar">المستندات القانونية للتطبيق</p>
+      <p class="subtitle hide" id="subtitle-en">Legal documents for the app</p>
+    </header>
+
+    <div id="lang-ar">
+      <a class="card" href="privacy-policy.html">
+        <span class="arrow">←</span>
+        <p class="title">سياسة الخصوصية</p>
+        <p class="desc">كيف بنجمع ونستخدم ونحمي بياناتك داخل التطبيق</p>
+      </a>
+      <a class="card" href="terms-of-service.html">
+        <span class="arrow">←</span>
+        <p class="title">شروط الاستخدام</p>
+        <p class="desc">الشروط والأحكام الخاصة باستخدام تطبيق رحلاتي</p>
+      </a>
+    </div>
+
+    <div id="lang-en" class="hide" dir="ltr">
+      <a class="card" href="privacy-policy.html">
+        <span class="arrow">→</span>
+        <p class="title">Privacy Policy</p>
+        <p class="desc">How we collect, use, and protect your data in the app</p>
+      </a>
+      <a class="card" href="terms-of-service.html">
+        <span class="arrow">→</span>
+        <p class="title">Terms of Service</p>
+        <p class="desc">Terms and conditions for using the Rehlaty app</p>
+      </a>
+    </div>
+
+    <footer id="footer-ar">© 2026 رحلاتي Rehlaty. جميع الحقوق محفوظة.</footer>
+    <footer id="footer-en" class="hide">© 2026 Rehlaty. All rights reserved.</footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const isAr = lang === 'ar';
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('btn-ar').classList.toggle('active', isAr);
+      document.getElementById('btn-en').classList.toggle('active', !isAr);
+      document.getElementById('title-ar').classList.toggle('hide', !isAr);
+      document.getElementById('title-en').classList.toggle('hide', isAr);
+      document.getElementById('subtitle-ar').classList.toggle('hide', !isAr);
+      document.getElementById('subtitle-en').classList.toggle('hide', isAr);
+      document.getElementById('lang-ar').classList.toggle('hide', !isAr);
+      document.getElementById('lang-en').classList.toggle('hide', isAr);
+      document.getElementById('footer-ar').classList.toggle('hide', !isAr);
+      document.getElementById('footer-en').classList.toggle('hide', isAr);
+    }
+  </script>
+</body>
+</html>
