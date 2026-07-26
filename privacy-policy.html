@@ -32,16 +32,19 @@
     text-align: center;
   }
   header .badge {
-    display: inline-flex;
-    width: 56px;
-    height: 56px;
+    display: inline-block;
+    width: 64px;
+    height: 64px;
     border-radius: 16px;
-    background: var(--accent);
-    color: #fff;
-    align-items: center;
-    justify-content: center;
-    font-size: 26px;
+    overflow: hidden;
     margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  header .badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
   h1 {
     font-size: 26px;
@@ -113,7 +116,7 @@
 <div class="wrap">
 
   <header>
-    <div class="badge">✈️</div>
+    <div class="badge"><img src="icon.png" alt="Rehlaty"></div>
     <h1>سياسة الخصوصية</h1>
     <p class="subtitle">تطبيق رحلاتي (Rehlaty)</p>
     <span class="lang-tag">العربية · English below</span>
